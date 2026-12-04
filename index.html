@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbería El Filo · Cortes, barba y afeitado</title>
+<meta name="description" content="Barbería El Filo: cortes clásicos y modernos, arreglo de barba y afeitado con navaja. Reserva tu cita en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f7f7f5;
+    --azul:#1b2a6b;
+    --rojo:#d7263d;
+    --cobre:#b87333;
+    --acero:#8d99ae;
+    --linea:#d9dbe3;
+    --display:"Big Shoulders Display", Impact, sans-serif;
+    --body:"Work Sans", system-ui, sans-serif;
+    --ease:cubic-bezier(.23,1,.32,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--papel);color:var(--azul);line-height:1.55;font-size:1.0625rem}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem}
+
+  /* barra */
+  .top{background:var(--azul);color:var(--papel)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+  .logo{font-family:var(--display);font-weight:900;font-size:1.7rem;letter-spacing:.02em;text-decoration:none}
+  .logo span{color:var(--cobre)}
+  .top nav{display:flex;gap:1.6rem;font-weight:500}
+  .top nav a{text-decoration:none}
+  .top nav a:hover{color:var(--cobre)}
+
+  /* poste: el elemento memorable */
+  .poste{height:22px;background:repeating-linear-gradient(-45deg,var(--rojo) 0 18px,var(--papel) 18px 36px,var(--azul) 36px 54px,var(--papel) 54px 72px);background-size:102px 22px;animation:gira 2.4s linear infinite}
+  @keyframes gira{to{background-position:102px 0}}
+
+  /* hero */
+  .hero{padding:4.5rem 0 5rem}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:end}
+  .hero h1{font-family:var(--display);font-weight:900;font-size:clamp(4rem,11vw,9.5rem);line-height:.82;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--rojo)}
+  .hero p{font-size:1.2rem;max-width:34ch;margin-bottom:1.75rem}
+  .btn{display:inline-block;font:inherit;font-weight:600;padding:1rem 1.6rem;border-radius:6px;border:0;background:var(--rojo);color:#fff;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .2s}
+  .btn:hover{background:#b81d32}
+  .btn:active{transform:scale(.97)}
+  .btn[disabled]{background:var(--acero);cursor:not-allowed}
+  .dato{display:flex;gap:2rem;margin-top:2rem;padding-top:1.5rem;border-top:2px solid var(--azul)}
+  .dato strong{display:block;white-space:nowrap;font-family:var(--display);font-size:2.2rem;line-height:1}
+  .dato span{font-size:.95rem;color:#4b5680}
+
+  section{padding:5rem 0}
+  h2{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;text-transform:uppercase;margin-bottom:.75rem}
+  .intro{max-width:54ch;margin-bottom:2.5rem;font-size:1.1rem}
+
+  /* servicios */
+  .servicios{background:#fff}
+  .lista{display:grid;grid-template-columns:1fr 1fr;gap:0 3.5rem}
+  .serv{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1.25rem 0;border-bottom:1px solid var(--linea)}
+  .serv h3{font-size:1.2rem;font-weight:600}
+  .serv .precio{font-family:var(--display);font-weight:900;font-size:1.9rem;line-height:1;color:var(--rojo)}
+  .serv p{color:#4b5680;font-size:.98rem}
+  .serv .min{text-align:right;color:var(--acero);font-size:.9rem}
+
+  /* barberos */
+  .equipo{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .barbero{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:1.75rem}
+  .ini{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:2rem;color:#fff;margin-bottom:1rem}
+  .barbero h3{font-size:1.25rem}
+  .barbero .esp{color:var(--cobre);font-weight:600;margin-bottom:.5rem}
+  .barbero p{color:#4b5680}
+
+  /* reservar */
+  .reservar{background:var(--azul);color:var(--papel)}
+  .reservar .intro{color:#c9cfe8}
+  .pasos{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  fieldset{border:0;margin-bottom:1.75rem}
+  legend{font-weight:600;margin-bottom:.75rem;font-size:1.05rem}
+  .opciones{display:flex;flex-wrap:wrap;gap:.5rem}
+  .opciones label{cursor:pointer}
+  .opciones input{position:absolute;opacity:0;pointer-events:none}
+  .opciones span{display:inline-block;padding:.6rem 1rem;border-radius:6px;border:2px solid #44549a;transition:background .15s,border-color .15s}
+  .opciones label:hover span{border-color:var(--papel)}
+  .opciones input:checked + span{background:var(--papel);color:var(--azul);border-color:var(--papel)}
+  .opciones input:focus-visible + span{outline:3px solid var(--cobre);outline-offset:2px}
+  .opciones input:disabled + span{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+  .dia span{text-align:center;min-width:72px;line-height:1.2}
+  .dia small{display:block;font-size:.8rem;opacity:.8}
+  .resumen{background:var(--papel);color:var(--azul);border-radius:10px;padding:2rem;position:sticky;top:1.5rem;align-self:start}
+  .resumen h3{font-family:var(--display);font-weight:900;font-size:2rem;text-transform:uppercase;margin-bottom:1rem}
+  .resumen dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 0;margin-bottom:1.5rem}
+  .resumen dt{color:var(--acero)}
+  .resumen dd{font-weight:600;text-align:right;padding-left:1rem}
+  .resumen .total{border-top:2px solid var(--azul);padding-top:.75rem;font-family:var(--display);font-size:1.8rem}
+  .resumen input{width:100%;font:inherit;padding:.8rem 1rem;border:2px solid var(--linea);border-radius:6px;margin-bottom:1rem;color:var(--azul)}
+  .resumen input:focus{border-color:var(--azul);outline:none}
+  .resumen .btn{width:100%}
+  .ok{margin-top:1rem;font-weight:600;min-height:1.5em}
+
+  /* visita */
+  .visita .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  table{width:100%;border-collapse:collapse}
+  td{padding:.7rem 0;border-bottom:1px solid var(--linea)}
+  td:last-child{text-align:right;font-weight:600}
+  tr.hoy td{color:var(--rojo)}
+
+  footer{background:var(--azul);color:#c9cfe8;padding:2rem 0;font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+  @media (max-width:880px){
+    .top nav{display:none}
+    .hero .wrap,.pasos,.visita .wrap,.lista{grid-template-columns:1fr}
+    .equipo{grid-template-columns:1fr}
+    .resumen{position:static}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">El <span>Filo</span></a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Barberos</a>
+      <a href="#reservar">Reservar</a>
+      <a href="#visita">Horario</a>
+    </nav>
+  </div>
+</header>
+<div class="poste" aria-hidden="true"></div>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Barbería<br>El <em>Filo</em></h1>
+      <div>
+        <p>Cortes clásicos y modernos, barba bien perfilada y afeitado con toalla caliente. Reserva en línea y llega directo a la silla.</p>
+        <a class="btn" href="#reservar">Reservar cita</a>
+        <div class="dato">
+          <div><strong>3</strong><span>barberos</span></div>
+          <div><strong>30 min</strong><span>corte promedio</span></div>
+          <div><strong>$7</strong><span>desde</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="servicios" id="servicios">
+    <div class="wrap">
+      <h2>Servicios</h2>
+      <p class="intro">Precios fijos, sin sorpresas. El tiempo es aproximado.</p>
+      <div class="lista" id="lista"></div>
+    </div>
+  </section>
+
+  <section id="equipo">
+    <div class="wrap">
+      <h2>Los barberos</h2>
+      <p class="intro">Cada uno tiene su especialidad. Puedes elegir con quién al reservar.</p>
+      <div class="equipo" id="equipoLista"></div>
+    </div>
+  </section>
+
+  <section class="reservar" id="reservar">
+    <div class="wrap">
+      <h2>Reserva tu cita</h2>
+      <p class="intro">Elige servicio, barbero, día y hora. Los horarios tachados ya están ocupados.</p>
+      <div class="pasos">
+        <form id="form">
+          <fieldset><legend>Servicio</legend><div class="opciones" id="optServ"></div></fieldset>
+          <fieldset><legend>Barbero</legend><div class="opciones" id="optBarb"></div></fieldset>
+          <fieldset><legend>Día</legend><div class="opciones dia" id="optDia"></div></fieldset>
+          <fieldset><legend>Hora</legend><div class="opciones" id="optHora"></div></fieldset>
+        </form>
+        <aside class="resumen" aria-live="polite">
+          <h3>Tu cita</h3>
+          <dl>
+            <dt>Servicio</dt><dd id="rServ">—</dd>
+            <dt>Barbero</dt><dd id="rBarb">—</dd>
+            <dt>Día</dt><dd id="rDia">—</dd>
+            <dt>Hora</dt><dd id="rHora">—</dd>
+            <dt class="total">Total</dt><dd class="total" id="rTotal">$0</dd>
+          </dl>
+          <label for="nombre" style="display:block;font-weight:600;margin-bottom:.35rem">Tu nombre</label>
+          <input id="nombre" autocomplete="name" placeholder="Para anotarte en la agenda">
+          <button class="btn" id="confirmar" type="button" disabled>Confirmar cita</button>
+          <p class="ok" id="ok" role="status"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="visita" id="visita">
+    <div class="wrap">
+      <div>
+        <h2>Horario</h2>
+        <p class="intro">Atendemos con cita y también por orden de llegada cuando hay espacio.</p>
+      </div>
+      <table aria-label="Horario de atención"><tbody id="horario"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<div class="poste" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <span>Barbería El Filo · San Salvador</span>
+    <span>Negocio ficticio. Proyecto de práctica de Ricardo Pérez.</span>
+  </div>
+</footer>
+
+<script>
+const servicios = [
+  {id:"corte", n:"Corte clásico", d:"Tijera y máquina, lavado incluido.", p:7, m:30},
+  {id:"fade", n:"Fade o degradado", d:"Bajo, medio o alto, con navaja en la nuca.", p:9, m:40},
+  {id:"barba", n:"Arreglo de barba", d:"Perfilado con navaja y aceite.", p:5, m:20},
+  {id:"combo", n:"Corte y barba", d:"El servicio completo.", p:13, m:55},
+  {id:"afeitado", n:"Afeitado con toalla caliente", d:"Navaja, toalla caliente y bálsamo.", p:8, m:30},
+  {id:"nino", n:"Corte de niño", d:"Hasta 12 años.", p:5, m:25}
+];
+const barberos = [
+  {id:"luis", n:"Luis", esp:"Fades y diseños", d:"Diez años con la máquina. Si traes una foto, la deja igual.", c:"#d7263d"},
+  {id:"marvin", n:"Marvin", esp:"Barba y navaja", d:"El del afeitado con toalla caliente. Paciente y detallista.", c:"#b87333"},
+  {id:"kevin", n:"Kevin", esp:"Cortes clásicos", d:"Tijera y peine, cortes que crecen bien.", c:"#1b2a6b"}
+];
+const horas = [9,10,11,12,14,15,16,17,18];
+const diasNom = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const diasLargos = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const horario = [null,[9,19],[9,19],[9,19],[9,19],[9,20],[8,20]];
+const fmt = h => `${((h + 11) % 12) + 1}:00 ${h >= 12 ? "pm" : "am"}`;
+
+document.getElementById("lista").innerHTML = servicios.map(s =>
+  `<div class="serv"><h3>${s.n}</h3><span class="precio">$${s.p}</span><p>${s.d}</p><span class="min">${s.m} min</span></div>`).join("");
+
+document.getElementById("equipoLista").innerHTML = barberos.map(b =>
+  `<div class="barbero"><div class="ini" style="background:${b.c}" aria-hidden="true">${b.n[0]}</div><h3>${b.n}</h3><p class="esp">${b.esp}</p><p>${b.d}</p></div>`).join("");
+
+const radio = (name, value, html, extra = "") =>
+  `<label><input type="radio" name="${name}" value="${value}" ${extra}><span>${html}</span></label>`;
+document.getElementById("optServ").innerHTML = servicios.map(s => radio("serv", s.id, `${s.n} · $${s.p}`)).join("");
+document.getElementById("optBarb").innerHTML = barberos.map(b => radio("barb", b.id, b.n)).join("") + radio("barb", "cualquiera", "Cualquiera");
+
+// próximos 6 días abiertos
+const dias = [];
+for (let i = 0, d = new Date(); dias.length < 6; i++) {
+  const f = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+  if (horario[f.getDay()]) dias.push(f);
+}
+document.getElementById("optDia").innerHTML = dias.map((f, i) =>
+  radio("dia", i, `${i === 0 && f.toDateString() === new Date().toDateString() ? "Hoy" : diasNom[f.getDay()]}<small>${f.getDate()}/${f.getMonth() + 1}</small>`)).join("");
+
+// ocupados: siempre los mismos para un mismo día y barbero
+function ocupado(dia, barb, h) {
+  const s = `${dia.toDateString()}-${barb}-${h}`;
+  let n = 0; for (const ch of s) n = (n * 31 + ch.charCodeAt(0)) % 997;
+  return n % 3 === 0;
+}
+const form = document.getElementById("form");
+function pintarHoras() {
+  const di = form.dia.value, bi = form.barb.value;
+  const cont = document.getElementById("optHora");
+  if (di === "" || bi === "") { cont.innerHTML = `<p style="opacity:.8">Elige barbero y día para ver las horas.</p>`; return; }
+  const dia = dias[+di], [abre, cierra] = horario[dia.getDay()], ahora = new Date();
+  cont.innerHTML = horas.filter(h => h >= abre && h < cierra).map(h => {
+    const pasado = dia.toDateString() === ahora.toDateString() && h <= ahora.getHours();
+    const lleno = bi === "cualquiera" ? barberos.every(b => ocupado(dia, b.id, h)) : ocupado(dia, bi, h);
+    return radio("hora", h, fmt(h), pasado || lleno ? "disabled" : "");
+  }).join("");
+}
+
+const $ = id => document.getElementById(id);
+function actualizar() {
+  const s = servicios.find(x => x.id === form.serv.value);
+  const b = barberos.find(x => x.id === form.barb.value);
+  const d = form.dia.value !== "" ? dias[+form.dia.value] : null;
+  const h = form.hora ? form.hora.value : "";
+  $("rServ").textContent = s ? s.n : "—";
+  $("rBarb").textContent = b ? b.n : (form.barb.value === "cualquiera" ? "El primero libre" : "—");
+  $("rDia").textContent = d ? `${diasLargos[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}` : "—";
+  $("rHora").textContent = h ? fmt(+h) : "—";
+  $("rTotal").textContent = `$${s ? s.p : 0}`;
+  $("confirmar").disabled = !(s && form.barb.value && d && h);
+}
+form.addEventListener("change", e => {
+  if (e.target.name === "dia" || e.target.name === "barb") pintarHoras();
+  $("ok").textContent = "";
+  actualizar();
+});
+pintarHoras();
+
+$("confirmar").addEventListener("click", () => {
+  const nombre = $("nombre").value.trim();
+  if (!nombre) { $("ok").style.color = "#d7263d"; $("ok").textContent = "Escribe tu nombre para anotarte."; $("nombre").focus(); return; }
+  $("ok").style.color = "#1f8a4c";
+  $("ok").textContent = `Listo, ${nombre}: ${$("rServ").textContent.toLowerCase()} el ${$("rDia").textContent.toLowerCase()} a las ${$("rHora").textContent}. (Reserva de demostración.)`;
+});
+
+const hoy = new Date().getDay();
+$("horario").innerHTML = diasLargos.map((n, i) =>
+  `<tr class="${i === hoy ? "hoy" : ""}"><td>${n}${i === hoy ? " (hoy)" : ""}</td><td>${horario[i] ? fmt(horario[i][0]) + " – " + fmt(horario[i][1]) : "Cerrado"}</td></tr>`).join("");
+</script>
+</body>
+</html>
